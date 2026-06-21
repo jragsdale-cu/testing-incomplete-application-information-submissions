@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply for a Loan · It'sMyCU</title>
+<meta name="description" content="Apply for an Illinois State Credit Union loan. About 5 minutes, and applying won't affect your credit score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#a80402;--red-dark:#8a0301;--charcoal:#343434;--ink:#1f1f20;
+    --gray-bg:#edeef0;--line:#e4e4e7;--muted:#6b6b6f;--white:#fff;--ok:#1a7f3c;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+  body{margin:0;font-family:'Lato',sans-serif;background:var(--gray-bg);color:var(--charcoal);line-height:1.55;}
+
+  /* Header */
+  .topbar{background:var(--white);border-bottom:1px solid var(--line);}
+  .topbar-inner{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .topbar img{height:34px;width:auto;display:block;}
+  .topbar .pill{font-size:13px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:5px 14px;white-space:nowrap;}
+
+  /* Hero */
+  .hero{max-width:1000px;margin:0 auto;padding:48px 20px 8px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(26,127,60,.10);color:var(--ok);font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px;}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+  h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-1px;margin:18px 0 10px;color:var(--ink);max-width:16ch;}
+  .hero p{font-size:18px;color:var(--muted);max-width:54ch;margin:0;}
+
+  /* Layout */
+  .stage{max-width:1000px;margin:0 auto;padding:28px 20px 72px;}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 14px rgba(52,52,52,.07);}
+
+  /* Start card */
+  .start{padding:30px;max-width:560px;}
+  .start h2{font-size:20px;font-weight:900;margin:0 0 4px;}
+  .start .sub{color:var(--muted);font-size:15px;margin:0 0 22px;}
+  .row{display:flex;gap:14px;}
+  .row > div{flex:1;}
+  @media(max-width:520px){.row{flex-direction:column;gap:0;}}
+  .field{margin-bottom:16px;}
+  label{display:block;font-weight:700;font-size:14px;margin:0 0 6px;}
+  .req{color:var(--red);}
+  input{width:100%;border:1px solid #d9d9d9;border-radius:9px;padding:12px 13px;font-family:'Lato',sans-serif;font-size:16px;transition:border-color .15s,box-shadow .15s;}
+  input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(168,4,2,.13);}
+  input.bad{border-color:var(--red);}
+  .err{color:var(--red);font-size:13px;font-weight:700;margin-top:5px;display:none;}
+  .err.show{display:block;}
+  .cta{width:100%;background:var(--red);color:#fff;font-family:'Lato',sans-serif;font-weight:900;font-size:17px;border:none;border-radius:10px;padding:15px;cursor:pointer;transition:background .15s,opacity .15s;margin-top:6px;}
+  .cta:hover{background:var(--red-dark);}
+  .cta:disabled{opacity:.6;cursor:default;}
+  .reassure{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:13px;color:var(--muted);}
+  .reassure span{display:inline-flex;align-items:center;gap:7px;}
+  .check{color:var(--ok);font-weight:900;}
+
+  /* Application reveal */
+  .app{margin-top:26px;display:none;}
+  .app.show{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  @media(prefers-reduced-motion:reduce){.app.show{animation:none;}}
+  .app-head{padding:20px 24px;border-bottom:1px solid var(--line);}
+  .app-head h2{margin:0;font-size:18px;font-weight:900;}
+  .app-head p{margin:4px 0 0;color:var(--muted);font-size:14px;}
+  .frame-wrap{padding:0;}
+  iframe{width:100%;height:760px;border:0;display:block;border-radius:0 0 16px 16px;}
+
+  footer{border-top:1px solid var(--line);background:var(--white);}
+  .foot-inner{max-width:1000px;margin:0 auto;padding:22px 20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .foot-inner strong{color:var(--charcoal);}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <img src="https://www.jotform.com/uploads/isucu/form_files/IMCU_ISCU%20Color.6a3438f69b95d6.42642088.png" alt="It'sMyCU — Illinois State Credit Union">
+      <span class="pill">No credit impact to apply</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="eyebrow"><span class="dot"></span>Soft credit check only</span>
+    <h1>Apply for your It'sMyCU loan</h1>
+    <p>It takes about five minutes, and applying won't affect your credit score. Start below and we'll carry your details into the application so you don't retype them.</p>
+  </div>
+
+  <div class="stage">
+
+    <div class="card start" id="startCard">
+      <h2>Let's get started</h2>
+      <p class="sub">Enter your name and email to begin your application.</p>
+
+      <div class="row">
+        <div class="field">
+          <label for="first">First name <span class="req">*</span></label>
+          <input type="text" id="first" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="last">Last name</label>
+          <input type="text" id="last" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" autocomplete="email">
+        <div class="err" id="emailErr">Please enter a valid email so we can follow up.</div>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" autocomplete="tel">
+      </div>
+
+      <button class="cta" id="startBtn">Start my application</button>
+
+      <div class="reassure">
+        <span><span class="check">✓</span> About 5 minutes</span>
+        <span><span class="check">✓</span> No credit impact to apply</span>
+        <span><span class="check">✓</span> Save and finish later</span>
+      </div>
+    </div>
+
+    <div class="card app" id="appCard">
+      <div class="app-head">
+        <h2>Your application</h2>
+        <p>We've started it with your details. Finish the remaining steps below.</p>
+      </div>
+      <div class="frame-wrap">
+        <iframe id="appFrame" title="It'sMyCU Loan Application" allow="geolocation; microphone; camera" loading="lazy"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="foot-inner">
+      <span><strong>Illinois State Credit Union</strong> · It'sMyCU</span>
+      <span>&copy; 2026 Illinois State Credit Union</span>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  /* ---- Settings you may need to adjust ----
+     prefill names are Jotform's internal field names, NOT the labels.
+     If name/email don't carry into the form, get the real names from
+     Jotform: open the form > Publish > Prefill > create a prefilled link,
+     and read the parameter names out of the URL it generates. */
+  var CONFIG={
+    formUrl:'https://form.jotform.com/261708172674159',
+    creatioWebhook:'https://webhooks.creatio.com/webhooks/5fac9a4e-5eec-4510-8f25-0f7b9e422f6a',
+    prefill:{ firstName:'firstName', lastName:'lastName', email:'email' }
+  };
+
+  var first=document.getElementById('first'),
+      last=document.getElementById('last'),
+      email=document.getElementById('email'),
+      phone=document.getElementById('phone'),
+      emailErr=document.getElementById('emailErr'),
+      startBtn=document.getElementById('startBtn'),
+      appCard=document.getElementById('appCard'),
+      appFrame=document.getElementById('appFrame');
+
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+
+  function sendLead(){
+    var payload={
+      firstName:first.value.trim(),
+      lastName:last.value.trim(),
+      email:email.value.trim(),
+      phone:phone.value.trim(),
+      capturedAt:new Date().toISOString(),
+      source:'loan-landing-v1'
+    };
+    /* Fire-and-forget to Creatio. The browser can't read the response on a
+       cross-origin webhook, so success here is verified by a record landing
+       in Creatio, not by anything this page reports. If Creatio refuses the
+       browser request, route this through a small relay instead. */
+    try{
+      fetch(CONFIG.creatioWebhook,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});
+    }catch(e){/* swallow: never block the member from applying */}
+  }
+
+  function prefilledUrl(){
+    var p=CONFIG.prefill, parts=[];
+    function add(name,val){if(name&&val)parts.push(encodeURIComponent(name)+'='+encodeURIComponent(val));}
+    add(p.firstName,first.value.trim());
+    add(p.lastName,last.value.trim());
+    add(p.email,email.value.trim());
+    return CONFIG.formUrl+(parts.length?('?'+parts.join('&')):'');
+  }
+
+  function start(){
+    var okEmail=validEmail(email.value.trim());
+    var okName=first.value.trim().length>0;
+    email.classList.toggle('bad',!okEmail);
+    emailErr.classList.toggle('show',!okEmail);
+    first.classList.toggle('bad',!okName);
+    if(!okEmail || !okName){ (okName?email:first).focus(); return; }
+
+    startBtn.disabled=true;
+    startBtn.textContent='Opening your application…';
+
+    sendLead();
+    appFrame.src=prefilledUrl();
+    appCard.classList.add('show');
+    appCard.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  startBtn.addEventListener('click',start);
+  email.addEventListener('input',function(){ if(validEmail(email.value.trim())){email.classList.remove('bad');emailErr.classList.remove('show');}});
+})();
+</script>
+</body>
+</html>
